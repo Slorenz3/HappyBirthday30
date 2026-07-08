@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<title>London Surprise</title>
+
+	<meta name="theme-color" content="#234236">
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+	<!-- =======================================
+		 GESCHENK
+	======================================== -->
+
+	<div id="loader">
+
+		<div id="giftBox" class="gift-box">
+
+			<div class="gift-lid"></div>
+
+			<div class="gift-body"></div>
+
+			<div class="gift-ribbon-vertical"></div>
+
+			<div class="gift-ribbon-horizontal"></div>
+
+		</div>
+
+		<p class="tap-text">
+			Tippe auf dein Geschenk 🎁
+		</p>
+
+	</div>
+
+
+
+
+	<!-- =======================================
+		 WEBSITE
+	======================================== -->
+
+	<main id="website" class="hidden">
+
+		<!-- HERO -->
+
+		<section class="section hero">
+
+			<div class="overlay"></div>
+
+			<div class="content">
+
+				<h1 id="heroTitle"></h1>
+
+				<p id="heroText" class="hero-text"></p>
+
+				<div class="scroll-indicator">
+
+					<span>Scrollen</span>
+
+					↓
+
+				</div>
+
+			</div>
+
+		</section>
+
+
+
+
+		<!-- Überraschung -->
+
+		<section class="section surprise">
+
+			<div class="content narrow">
+
+				<h2>
+					London wartet auf uns.
+				</h2>
+
+				<p>
+					Ein gemeinsames Wochenende.
+
+					<br><br>
+
+					Zur schönsten Zeit des Jahres.
+
+					<br><br>
+
+					
+				</p>
+
+			</div>
+
+		</section>
+
+
+
+
+		<!-- Countdown -->
+
+		<section class="section countdown">
+
+			<div class="content">
+
+				<h2>
+
+					Countdown
+
+				</h2>
+
+				<div id="countdown">
+
+					<div class="time-card">
+
+						<span id="days">0</span>
+
+						<small>Tage</small>
+
+					</div>
+
+					<div class="time-card">
+
+						<span id="hours">0</span>
+
+						<small>Stunden</small>
+
+					</div>
+
+					<div class="time-card">
+
+						<span id="minutes">0</span>
+
+						<small>Minuten</small>
+
+					</div>
+
+					<div class="time-card">
+
+						<span id="seconds">0</span>
+
+						<small>Sekunden</small>
+
+					</div>
+
+				</div>
+
+			</div>
+
+		</section>
+
+
+
+
+		<!-- Flug -->
+
+		<section class="section flight">
+
+			<div class="content">
+
+				<h2>
+
+					✈️ Unser Flug
+
+				</h2>
+
+				<div id="flightCards" class="cards">
+
+				</div>
+
+			</div>
+
+		</section>
+
+
+
+
+		<!-- Hotel -->
+
+		<section class="section hotel">
+
+			<div class="content">
+
+				<h2>
+
+					🏨 Unser Hotel
+
+				</h2>
+
+				<div id="hotelCard">
+
+				</div>
+
+			</div>
+
+		</section>
+
+
+
+
+		<!-- Aktivitäten -->
+
+		<section class="section activities">
+
+			<div class="content">
+
+				<h2>
+
+					Ideen für unser Wochenende
+
+				</h2>
+
+				<div id="activityGrid">
+
+				</div>
+
+			</div>
+
+		</section>
+
+
+
+
+		<!-- Karte -->
+
+		<section class="section map">
+
+			<div class="content">
+
+				<h2>
+
+					Unsere Reise
+
+				</h2>
+
+				<iframe
+					id="mapFrame"
+					loading="lazy"
+					allowfullscreen
+					referrerpolicy="no-referrer-when-downgrade">
+				</iframe>
+
+			</div>
+
+		</section>
+
+
+
+
+		<!-- Abschluss -->
+
+		<section class="section ending">
+
+			<div class="content narrow">
+
+				<h2>
+
+					❤️
+
+				</h2>
+
+				<p id="endingText"></p>
+
+			</div>
+
+		</section>
+
+	</main>
+
+
+
+
+	<!-- Dateien -->
+
+	<script src="content.js"></script>
+
+	<script src="script.js"></script>
+
+</body>
+
+</html>

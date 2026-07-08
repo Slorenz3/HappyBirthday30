@@ -1,0 +1,1522 @@
+/* =====================================================
+   LONDON SURPRISE
+   Version 1.0
+===================================================== */
+
+/* ---------- Variablen ---------- */
+
+:root{
+
+    --green:#214638;
+    --green-light:#3B5E4F;
+    --gold:#B89B5E;
+
+    --cream:#F8F6F1;
+    --white:#ffffff;
+
+    --text:#2d2d2d;
+    --text-light:#707070;
+
+    --radius:28px;
+
+    --shadow:
+        0 20px 60px rgba(0,0,0,.08);
+
+    --transition:.35s ease;
+
+}
+
+/* ---------- Reset ---------- */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    background:var(--cream);
+
+    color:var(--text);
+
+    font-family:"Inter",sans-serif;
+
+    overflow-x:hidden;
+
+}
+
+/* ---------- Typografie ---------- */
+
+h1,h2,h3{
+
+    font-family:
+    "Cormorant Garamond",
+    serif;
+
+    color:var(--green);
+
+    font-weight:600;
+
+}
+
+h1{
+
+    font-size:
+    clamp(3.5rem,8vw,6.5rem);
+
+    line-height:1.05;
+
+}
+
+h2{
+
+    font-size:
+    clamp(2.6rem,6vw,4rem);
+
+    margin-bottom:25px;
+
+}
+
+h3{
+
+    font-size:1.9rem;
+
+}
+
+p{
+
+    line-height:1.9;
+
+    font-size:1.08rem;
+
+    color:var(--text);
+
+}
+
+small{
+
+    color:var(--text-light);
+
+}
+
+/* ---------- Layout ---------- */
+
+.section{
+
+    min-height:100vh;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:100px 28px;
+
+    position:relative;
+
+}
+
+.content{
+
+    width:min(1180px,95%);
+
+    margin:auto;
+
+    position:relative;
+
+    z-index:2;
+
+}
+
+.narrow{
+
+    max-width:760px;
+
+    text-align:center;
+
+}
+
+/* ---------- Hero ---------- */
+
+.hero{
+
+    background:
+
+    linear-gradient(
+        rgba(248,246,241,.78),
+        rgba(248,246,241,.78)
+    ),
+
+    url("assets/hero.jpg");
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-attachment:fixed;
+
+    text-align:center;
+
+}
+
+.hero h1{
+
+    margin-bottom:35px;
+
+}
+
+.hero-text{
+
+    max-width:700px;
+
+    margin:auto;
+
+}
+
+.overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+    radial-gradient(
+        rgba(255,255,255,.2),
+        transparent
+    );
+
+}
+
+/* ---------- Scroll Indicator ---------- */
+
+.scroll-indicator{
+
+    margin-top:70px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:10px;
+
+    color:var(--green);
+
+    font-size:1rem;
+
+    animation:bounce 2.2s infinite;
+
+}
+
+/* ---------- Loader ---------- */
+
+#loader{
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-direction:column;
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #173126,
+        #234236
+    );
+
+    z-index:99999;
+
+    transition:1s;
+
+}
+
+.hidden{
+
+    display:none;
+
+}
+
+/* ---------- Geschenk ---------- */
+
+.gift-box{
+
+    width:180px;
+
+    height:180px;
+
+    position:relative;
+
+    cursor:pointer;
+
+    transition:.4s;
+
+}
+
+.gift-box:hover{
+
+    transform:scale(1.05);
+
+}
+
+.gift-body{
+
+    position:absolute;
+
+    bottom:0;
+
+    width:180px;
+
+    height:130px;
+
+    background:var(--green);
+
+    border-radius:0 0 20px 20px;
+
+}
+
+.gift-lid{
+
+    position:absolute;
+
+    top:18px;
+
+    width:180px;
+
+    height:42px;
+
+    background:var(--green-light);
+
+    border-radius:12px;
+
+    transition:.8s;
+
+    transform-origin:left bottom;
+
+}
+
+.gift-ribbon-vertical{
+
+    position:absolute;
+
+    left:81px;
+
+    width:18px;
+
+    height:180px;
+
+    background:var(--gold);
+
+}
+
+.gift-ribbon-horizontal{
+
+    position:absolute;
+
+    top:54px;
+
+    width:180px;
+
+    height:18px;
+
+    background:var(--gold);
+
+}
+
+.tap-text{
+
+    margin-top:45px;
+
+    color:white;
+
+    letter-spacing:2px;
+
+    text-transform:uppercase;
+
+    font-size:.95rem;
+
+}
+
+/* ---------- Farben der Bereiche ---------- */
+
+.surprise{
+
+    background:white;
+
+}
+
+.countdown{
+
+    background:#f3efe6;
+
+}
+
+.flight{
+
+    background:white;
+
+}
+
+.hotel{
+
+    background:var(--cream);
+
+}
+
+.activities{
+
+    background:white;
+
+}
+
+.map{
+
+    background:#f3efe6;
+
+}
+
+.ending{
+
+    background:
+
+    linear-gradient(
+        180deg,
+        #f7f5ef,
+        white
+    );
+
+    text-align:center;
+
+}
+/* =====================================================
+   KARTEN
+===================================================== */
+
+.cards{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+
+    gap:35px;
+
+    margin-top:60px;
+
+}
+
+.card{
+
+    position:relative;
+
+    background:rgba(255,255,255,.88);
+
+    backdrop-filter:blur(12px);
+
+    border-radius:var(--radius);
+
+    padding:35px;
+
+    box-shadow:var(--shadow);
+
+    border:1px solid rgba(255,255,255,.75);
+
+    transition:var(--transition);
+
+}
+
+.card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:
+        0 35px 70px rgba(0,0,0,.12);
+
+}
+
+.card h3{
+
+    margin-bottom:20px;
+
+    color:var(--green);
+
+}
+
+.card p{
+
+    margin-bottom:28px;
+
+}
+
+
+/* =====================================================
+   FLUGKARTEN
+===================================================== */
+
+.flight-card{
+
+    overflow:hidden;
+
+}
+
+.flight-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:0;
+
+    right:0;
+
+    height:8px;
+
+    background:linear-gradient(
+        90deg,
+        var(--green),
+        var(--gold)
+    );
+
+}
+
+.flight-route{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin:30px 0;
+
+}
+
+.flight-airport{
+
+    text-align:center;
+
+}
+
+.flight-airport h4{
+
+    font-size:2rem;
+
+    color:var(--green);
+
+    margin-bottom:8px;
+
+}
+
+.flight-arrow{
+
+    font-size:2rem;
+
+    color:var(--gold);
+
+}
+
+.flight-info{
+
+    display:grid;
+
+    gap:12px;
+
+    margin-top:25px;
+
+}
+
+.flight-info div{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    border-bottom:1px solid #ececec;
+
+    padding-bottom:8px;
+
+}
+
+.flight-info strong{
+
+    color:var(--green);
+
+}
+
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+.button-group{
+
+    display:flex;
+
+    gap:16px;
+
+    flex-wrap:wrap;
+
+    margin-top:25px;
+
+}
+
+.btn{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:15px 28px;
+
+    border-radius:999px;
+
+    background:var(--green);
+
+    color:white;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+    transition:var(--transition);
+
+}
+
+.btn:hover{
+
+    background:var(--gold);
+
+    transform:translateY(-3px);
+
+}
+
+
+/* =====================================================
+   COUNTDOWN
+===================================================== */
+
+#countdown{
+
+    margin-top:60px;
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:28px;
+
+}
+
+.time-card{
+
+    background:white;
+
+    border-radius:30px;
+
+    text-align:center;
+
+    padding:40px 20px;
+
+    box-shadow:var(--shadow);
+
+    transition:var(--transition);
+
+}
+
+.time-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.time-card span{
+
+    display:block;
+
+    font-size:3.6rem;
+
+    font-weight:700;
+
+    color:var(--green);
+
+}
+
+.time-card small{
+
+    display:block;
+
+    margin-top:14px;
+
+    text-transform:uppercase;
+
+    letter-spacing:2px;
+
+}
+
+
+/* =====================================================
+   HOTEL
+===================================================== */
+
+#hotelCard{
+
+    background:white;
+
+    border-radius:32px;
+
+    overflow:hidden;
+
+    box-shadow:var(--shadow);
+
+}
+
+.hotel-image{
+
+    width:100%;
+
+    height:420px;
+
+    object-fit:cover;
+
+}
+
+.hotel-content{
+
+    padding:45px;
+
+}
+
+.hotel-content h3{
+
+    margin-bottom:18px;
+
+}
+
+.hotel-content p{
+
+    margin-bottom:28px;
+
+}
+
+
+/* =====================================================
+   AKTIVITÄTEN
+===================================================== */
+
+#activityGrid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+    gap:28px;
+
+    margin-top:55px;
+
+}
+
+.activity-card{
+
+    background:white;
+
+    border-radius:26px;
+
+    padding:30px;
+
+    box-shadow:var(--shadow);
+
+    transition:var(--transition);
+
+}
+
+.activity-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.activity-icon{
+
+    font-size:2.2rem;
+
+    margin-bottom:18px;
+
+}
+
+.activity-card h3{
+
+    font-size:1.5rem;
+
+    margin-bottom:12px;
+
+}
+
+.activity-card p{
+
+    color:var(--text-light);
+
+}
+
+
+/* =====================================================
+   MAP
+===================================================== */
+
+#mapFrame{
+
+    width:100%;
+
+    height:600px;
+
+    border:none;
+
+    border-radius:32px;
+
+    margin-top:55px;
+
+    box-shadow:var(--shadow);
+
+}
+/* =====================================================
+   ANIMATIONEN
+===================================================== */
+
+/* Sections */
+
+.section{
+
+    opacity:0;
+
+    transform:translateY(60px);
+
+    transition:
+        opacity .9s ease,
+        transform .9s ease;
+
+}
+
+.section.visible{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+/* Hero direkt sichtbar */
+
+.hero{
+
+    opacity:1;
+
+    transform:none;
+
+}
+
+
+/* =====================================================
+   GESCHENK ANIMATION
+===================================================== */
+
+.gift-box.open .gift-lid{
+
+    transform:
+        translateY(-45px)
+        rotate(-18deg);
+
+}
+
+.gift-box.open{
+
+    animation:giftPop .8s ease forwards;
+
+}
+
+@keyframes giftPop{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.08);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+
+/* =====================================================
+   SCROLL INDICATOR
+===================================================== */
+
+@keyframes bounce{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(12px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+/* =====================================================
+   FADE UP
+===================================================== */
+
+.fade-up{
+
+    animation:fadeUp .9s ease forwards;
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(35px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+/* =====================================================
+   BUTTON ANIMATION
+===================================================== */
+
+.btn{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.btn::after{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-120%;
+
+    width:100%;
+
+    height:100%;
+
+    background:
+
+        linear-gradient(
+
+            90deg,
+
+            transparent,
+
+            rgba(255,255,255,.35),
+
+            transparent
+
+        );
+
+    transition:.8s;
+
+}
+
+.btn:hover::after{
+
+    left:120%;
+
+}
+
+
+/* =====================================================
+   CARD HOVER
+===================================================== */
+
+.card,
+.activity-card,
+.time-card{
+
+    will-change:transform;
+
+}
+
+.card:hover,
+.activity-card:hover,
+.time-card:hover{
+
+    transition:
+
+        transform .35s ease,
+
+        box-shadow .35s ease;
+
+}
+
+
+/* =====================================================
+   FLIGHT CARD
+===================================================== */
+
+.flight-card{
+
+    position:relative;
+
+}
+
+.flight-card::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+
+    top:0;
+
+    bottom:0;
+
+    width:1px;
+
+    background:
+
+        repeating-linear-gradient(
+
+            to bottom,
+
+            rgba(184,155,94,.35),
+
+            rgba(184,155,94,.35) 8px,
+
+            transparent 8px,
+
+            transparent 16px
+
+        );
+
+    opacity:.25;
+
+}
+
+
+/* =====================================================
+   HERO TEXT
+===================================================== */
+
+.hero h1{
+
+    animation:fadeUp 1s ease;
+
+}
+
+.hero-text{
+
+    animation:fadeUp 1.3s ease;
+
+}
+
+
+/* =====================================================
+   ENDE
+===================================================== */
+
+.ending h2{
+
+    font-size:5rem;
+
+    margin-bottom:35px;
+
+}
+
+.ending p{
+
+    max-width:720px;
+
+    margin:auto;
+
+    font-size:1.15rem;
+
+}
+
+
+/* =====================================================
+   SCROLLBAR
+===================================================== */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#ece8df;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:var(--green);
+
+    border-radius:999px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:var(--gold);
+
+}
+
+
+/* =====================================================
+   SELECTION
+===================================================== */
+
+::selection{
+
+    background:var(--green);
+
+    color:white;
+
+}
+
+
+/* =====================================================
+   LINKS
+===================================================== */
+
+a{
+
+    color:inherit;
+
+}
+
+a:hover{
+
+    text-decoration:none;
+
+}
+
+
+/* =====================================================
+   BILDER
+===================================================== */
+
+img{
+
+    display:block;
+
+    max-width:100%;
+
+}
+
+
+/* =====================================================
+   IFRAMES
+===================================================== */
+
+iframe{
+
+    background:white;
+
+}
+
+
+/* =====================================================
+   SANFTE ÜBERGÄNGE
+===================================================== */
+
+body,
+button,
+a,
+.card,
+.activity-card,
+.time-card{
+
+    transition:all .3s ease;
+
+}
+/* =====================================================
+   RESPONSIVE DESIGN
+===================================================== */
+
+/* ---------- Große Monitore ---------- */
+
+@media (min-width:1600px){
+
+    .content{
+
+        max-width:1400px;
+
+    }
+
+    h1{
+
+        font-size:7rem;
+
+    }
+
+    h2{
+
+        font-size:4.5rem;
+
+    }
+
+}
+
+/* ---------- Laptop ---------- */
+
+@media (max-width:1200px){
+
+    .content{
+
+        width:92%;
+
+    }
+
+    .cards{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width:992px){
+
+    h1{
+
+        font-size:4.5rem;
+
+    }
+
+    h2{
+
+        font-size:3rem;
+
+    }
+
+    .section{
+
+        padding:90px 25px;
+
+    }
+
+    .cards{
+
+        grid-template-columns:1fr;
+
+    }
+
+    #countdown{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+    #activityGrid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+    .hotel-image{
+
+        height:340px;
+
+    }
+
+}
+
+/* ---------- Smartphone ---------- */
+
+@media (max-width:768px){
+
+    body{
+
+        font-size:16px;
+
+    }
+
+    .section{
+
+        min-height:auto;
+
+        padding:80px 20px;
+
+    }
+
+    h1{
+
+        font-size:3.3rem;
+
+    }
+
+    h2{
+
+        font-size:2.4rem;
+
+    }
+
+    h3{
+
+        font-size:1.5rem;
+
+    }
+
+    p{
+
+        font-size:1rem;
+
+        line-height:1.8;
+
+    }
+
+    .hero{
+
+        background-attachment:scroll;
+
+    }
+
+    #countdown{
+
+        grid-template-columns:repeat(2,1fr);
+
+        gap:16px;
+
+    }
+
+    .time-card{
+
+        padding:28px 10px;
+
+    }
+
+    .time-card span{
+
+        font-size:2.5rem;
+
+    }
+
+    .cards{
+
+        gap:22px;
+
+    }
+
+    .card{
+
+        padding:26px;
+
+    }
+
+    .hotel-content{
+
+        padding:28px;
+
+    }
+
+    .hotel-image{
+
+        height:260px;
+
+    }
+
+    #activityGrid{
+
+        grid-template-columns:1fr;
+
+        gap:20px;
+
+    }
+
+    .button-group{
+
+        flex-direction:column;
+
+    }
+
+    .btn{
+
+        width:100%;
+
+    }
+
+    #mapFrame{
+
+        height:420px;
+
+    }
+
+}
+
+/* ---------- Kleine Smartphones ---------- */
+
+@media (max-width:480px){
+
+    h1{
+
+        font-size:2.8rem;
+
+    }
+
+    h2{
+
+        font-size:2rem;
+
+    }
+
+    .gift-box{
+
+        transform:scale(.85);
+
+    }
+
+    .tap-text{
+
+        font-size:.85rem;
+
+        text-align:center;
+
+        padding:0 25px;
+
+    }
+
+    #countdown{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .time-card{
+
+        padding:24px;
+
+    }
+
+    .hotel-image{
+
+        height:220px;
+
+    }
+
+    .scroll-indicator{
+
+        margin-top:45px;
+
+    }
+
+    .ending h2{
+
+        font-size:4rem;
+
+    }
+
+}
+
+/* ---------- Landscape Smartphones ---------- */
+
+@media (max-height:650px){
+
+    .section{
+
+        padding-top:60px;
+
+        padding-bottom:60px;
+
+    }
+
+    .hero{
+
+        min-height:100vh;
+
+    }
+
+}
+
+/* =====================================================
+   PRINT
+===================================================== */
+
+@media print{
+
+    #loader{
+
+        display:none !important;
+
+    }
+
+    body{
+
+        background:white;
+
+    }
+
+    .section{
+
+        min-height:auto;
+
+        page-break-after:always;
+
+    }
+
+}
